@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre nosotros — El Herbarium</title>
+  <meta name="title" content="Sobre nosotros — El Herbarium" />
+  <meta name="description"
+    content="Presentación del Instituto Botánico de Barcelona y formulario de contacto de demostración local." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://metatags.io/" />
+  <meta property="og:title" content="Sobre nosotros — El Herbarium" />
+  <meta property="og:description"
+    content="Presentación del Instituto Botánico de Barcelona y formulario de contacto de demostración local." />
+  <meta property="og:image" content="https://metatags.io/images/meta-tags.png" />
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://metatags.io/" />
+  <meta property="twitter:title" content="Sobre nosotros — El Herbarium" />
+  <meta property="twitter:description"
+    content="Presentación del Instituto Botánico de Barcelona y formulario de contacto de demostración local." />
+  <meta property="twitter:image" content="https://metatags.io/images/meta-tags.png" />
+  <link rel="icon" href="assets/tomillo-herbario.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts.js" defer></script>
+</head>
+
+<body class="pagina-instituto">
+  <header class="cabecera-sitio">
+    <a class="marca-sitio" href="index.html" title="Ir a la página de inicio de El Herbarium">EL HERBARIUM</a>
+    <search class="buscador-plantas" aria-label="Buscar plantas">
+      <label class="buscador-plantas__etiqueta" for="busqueda-plantas">Buscar plantas</label>
+      <input class="buscador-plantas__campo" id="busqueda-plantas" name="q" type="search"
+        placeholder="BUSCADOR DE PLANTAS" autocomplete="off" aria-controls="resultados-plantas">
+      <span class="buscador-plantas__icono" aria-hidden="true"></span>
+      <ul class="buscador-plantas__resultados" id="resultados-plantas" hidden></ul>
+      <span class="buscador-plantas__estado" role="status" aria-live="polite" aria-atomic="true"></span>
+    </search>
+  </header>
+
+  <main>
+    <article class="presentacion-instituto">
+      <header class="presentacion-instituto__cabecera">
+        <span class="presentacion-instituto__rotulo">Sobre nosotros</span>
+        <h1 class="presentacion-instituto__titulo"><strong>Instituto Botánico de Barcelona:</strong> <span>Salvaguarda
+            del Patrimonio Florístico</span></h1>
+      </header>
+      <div class="presentacion-instituto__texto">
+        <p class="presentacion-instituto__introduccion">Un centro de referencia dedicado a la investigación,
+          documentación de pliegos de herbario y divulgación rigurosa de la flora mediterránea y pirenaica.</p>
+        <p class="presentacion-instituto__contexto">Constituido formalmente en los albores del siglo XX para articular
+          un registro sistemático de la biodiversidad vegetal, el centro custodia una memoria botánica fundamental para
+          el suroeste de Europa. El impulso inicial del Dr. Pío Font Quer configuró una metodología rigurosa de campañas
+          de recolección en campo por toda la geografía catalana, organizando miles de pliegos bajo estrictas normativas
+          taxonómicas y nomenclaturales que perviven como base documental del herbario contemporáneo.</p>
+      </div>
+      <img class="presentacion-instituto__imagen" src="assets/optimizado/edificio-instituto-botanico.png"
+        alt="Edificio del Instituto Botánico de Barcelona" width="1254" height="1254">
+
+      <section class="cifras-instituto" aria-labelledby="titulo-cifras">
+        <h2 class="cifras-instituto__titulo" id="titulo-cifras">Cifras del instituto</h2>
+        <ul class="cifras-instituto__lista">
+          <li><data value="150000">150.000+</data><span class="cifras-instituto__etiqueta">Pliegos Catalogados</span>
+          </li>
+          <li><data value="1916">1916</data><span class="cifras-instituto__etiqueta">Año de Establecimiento</span></li>
+          <li><data value="100">100%</data><span class="cifras-instituto__etiqueta">Acceso Público y Científico</span>
+          </li>
+        </ul>
+      </section>
+
+      <div class="colecciones-instituto">
+        <img class="colecciones-instituto__imagen" src="assets/optimizado/archivo-herbario.png"
+          alt="Sala del archivo con colecciones de herbarios" width="1584" height="993" loading="lazy">
+        <div class="colecciones-instituto__contenidos">
+          <section class="colecciones-instituto__bloque" aria-labelledby="titulo-herbario">
+            <h2 class="colecciones-instituto__titulo" id="titulo-herbario">HERBARIO Y COLECCIONES HISTÓRICAS</h2>
+            <p>Custodia de pliegos exsiccata desde el siglo XVIII hasta hoy, incluyendo colecciones del Gabinete
+              Salvador y las expediciones de Font Quer. Protocolos de conservación con control de temperatura y humedad.
+            </p>
+          </section>
+          <section class="colecciones-instituto__bloque" aria-labelledby="titulo-investigacion">
+            <h2 class="colecciones-instituto__titulo" id="titulo-investigacion">INVESTIGACIÓN BOTÁNICA Y BIODIVERSIDAD
+            </h2>
+            <p>Laboratorio de sistemática molecular, fitoquímica, ecología evolutiva y cartografía corológica.
+              Monitorización del estado de conservación de especies autóctonas y amenazadas de la bioregión catalana.
+            </p>
+          </section>
+          <section class="colecciones-instituto__bloque" aria-labelledby="titulo-biblioteca">
+            <h2 class="colecciones-instituto__titulo" id="titulo-biblioteca">BIBLIOTECA Y ARCHIVO DOCUMENTAL</h2>
+            <p>Fondo bibliográfico especializado con más de 20.000 volúmenes, cuadernos de campo manuscritos, grabados
+              de expediciones, correspondencia epistolar y negativos de placa seca para consulta investigadora.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="contacto-instituto" aria-labelledby="titulo-contacto">
+        <h2 class="contacto-instituto__titulo" id="titulo-contacto">Solicitud de cita y consulta de archivo</h2>
+        <form class="formulario-contacto">
+          <div class="formulario-contacto__campo">
+            <label for="contacto-nombre">Nombre y apellidos</label>
+            <input id="contacto-nombre" name="nombre" placeholder="Nombre y apellidos" type="text" autocomplete="name"
+              required>
+          </div>
+          <div class="formulario-contacto__campo">
+            <label for="contacto-institucion">Institución/universidad</label>
+            <input id="contacto-institucion" name="institucion" placeholder="Institución/universidad" type="text"
+              autocomplete="organization" required>
+          </div>
+          <div class="formulario-contacto__campo">
+            <label for="contacto-motivo">Motivo de consulta</label>
+            <textarea id="contacto-motivo" name="motivo" placeholder="Motivo de consulta" rows="5" required></textarea>
+          </div>
+          <button class="formulario-contacto__envio" type="submit"
+            title="Enviar la solicitud (demostración local)">Enviar solicitud</button>
+        </form>
+        <span class="formulario-contacto__estado" id="estado-contacto" role="status" aria-live="polite"
+          aria-atomic="true" tabindex="-1" hidden></span>
+        <!-- El prototipo no especifica un destino de envío; no se configuró uno. -->
+      </section>
+      <section class="ubicacion-instituto" aria-labelledby="titulo-ubicacion">
+        <img class="ubicacion-instituto__imagen" src="assets/ubicacion-instituto.jpg"
+          alt="Vista aérea del Instituto Botánico de Barcelona y su entorno" width="1914" height="822" loading="lazy">
+        <div class="ubicacion-instituto__contenido">
+          <h2 class="ubicacion-instituto__titulo" id="titulo-ubicacion">Ubicación y contacto</h2>
+          <address class="ubicacion-instituto__datos">
+            <ul class="ubicacion-instituto__lista">
+              <li class="ubicacion-instituto__elemento">
+                PASSEIG DEL MIGDIA, S/N, SANTS-MONTJUÏC, 08038 BARCELONA, SPAIN
+              </li>
+              <li class="ubicacion-instituto__elemento">
+                <a class="ubicacion-instituto__enlace" href="tel:+34932890611">
+                  0034 93 289 06 11
+                </a>
+              </li>
+              <li class="ubicacion-instituto__elemento">
+                <a class="ubicacion-instituto__enlace" href="mailto:INFOIBB@IBB.CSIC.ES">
+                  INFOIBB@IBB.CSIC.ES
+                </a>
+              </li>
+              <li class="ubicacion-instituto__elemento">
+                <a class="ubicacion-instituto__enlace" href="https://www.ibb.csic.es">
+                  WWW.IBB.CSIC.ES
+                </a>
+              </li>
+            </ul>
+          </address>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="pie-sitio">
+    <a class="marca-sitio" href="index.html" title="Volver al inicio">EL HERBARIUM</a>
+    <p class="pie-sitio__lema">ARCHIVO INTERACTIVO DE LA BIODIVERSIDAD VEGETAL DE ESPAÑA</p>
+    <nav class="pie-sitio__navegacion" aria-label="Navegación del pie">
+      <a class="pie-sitio__enlace" href="consulta.html">CONSULTA EL BOTÁNICO</a>
+      <a class="pie-sitio__enlace" href="sobre-nosotros.html" aria-current="page">SOBRE NOSOTROS</a>
+    </nav>
+  </footer>
+</body>
+
+</html>

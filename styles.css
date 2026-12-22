@@ -1,0 +1,2297 @@
+:root {
+  color-scheme: light;
+  --paper: #f3e7d0;
+  --paper-light: #fbf3e3;
+  --paper-deep: #e6d1ae;
+  --ink: #59422B;
+  --ink-soft: var(--ink);
+  --sepia: var(--ink);
+  --rule: #b69a73;
+  --accent: var(--ink);
+  --focus: #713e20;
+  --button: #dfc5a0;
+  --button-hover: #eddbc0;
+  /* Special Elite coloca las mayúsculas por encima del centro de su caja. */
+  --button-optical-offset: .32em;
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-body: "Space Mono", Menlo, "Courier New", monospace;
+  --page-width: 75rem;
+  --gutter: clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src: url("assets/fonts/SpecialElite-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: url("assets/pergamino.jpg");
+  background-size: max(100vw, 70rem) auto;
+  background-position: center top;
+  background-repeat: repeat-y;
+  font-family: var(--font-body);
+  font-size: clamp(.82rem, .78rem + .16vw, .94rem);
+  line-height: 1.65;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
+  margin-block-start: 0;
+}
+
+em {
+  font-family: "Special Elite", "Courier New", monospace;
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: .2em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+a:active {
+  color: var(--ink);
+  text-decoration-thickness: .14em;
+}
+
+:focus-visible {
+  outline: .2rem solid var(--focus);
+  outline-offset: .2rem;
+}
+
+.cabecera-sitio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 25rem);
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 3.55rem;
+  padding: .35rem var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
+.marca-sitio {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .045em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marca-sitio:hover,
+.marca-sitio:active {
+  color: var(--ink);
+}
+
+.buscador-plantas {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 2rem;
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  color: var(--ink);
+}
+
+.buscador-plantas__icono {
+  position: absolute;
+  right: .85rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.buscador-plantas__icono::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: .72rem;
+  height: .72rem;
+  box-sizing: border-box;
+  border: .075rem solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.buscador-plantas__icono::after {
+  position: absolute;
+  top: .58rem;
+  left: .58rem;
+  width: .45rem;
+  height: .075rem;
+  border-radius: 1rem;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  background: currentColor;
+  content: "";
+}
+
+.buscador-plantas__etiqueta {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.buscador-plantas__campo {
+  width: 100%;
+  min-width: 0;
+  min-height: 1.95rem;
+  padding: .2rem 2.2rem .2rem .85rem;
+  border: 0;
+  border-radius: inherit;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+}
+
+.pagina-ficha .buscador-plantas__campo,
+.pagina-consulta .buscador-plantas__campo,
+.pagina-instituto .buscador-plantas__campo {
+  padding-top: .35rem;
+  padding-bottom: .05rem;
+}
+
+.buscador-plantas__campo::placeholder {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: .78rem;
+  opacity: 1;
+}
+
+.buscador-plantas__campo:focus-visible {
+  outline: .2rem solid var(--focus);
+  outline-offset: .16rem;
+}
+
+.buscador-plantas__campo::-webkit-search-cancel-button {
+  margin-right: .25rem;
+}
+
+.buscador-plantas {
+  z-index: 25;
+}
+
+.buscador-plantas__resultados {
+  position: absolute;
+  top: calc(100% + .4rem);
+  left: 0;
+  right: 0;
+  z-index: 26;
+  display: grid;
+  max-height: min(21rem, 55vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: .25rem 0;
+  border: 1px solid var(--rule);
+  border-radius: .65rem;
+  background-color: var(--paper-light);
+  box-shadow: 0 .3rem .9rem rgb(75 56 40 / 15%);
+  list-style: none;
+}
+
+.buscador-plantas__resultados[hidden] {
+  display: none;
+}
+
+.buscador-plantas__resultado+.buscador-plantas__resultado {
+  border-top: 1px solid var(--paper-deep);
+}
+
+.buscador-plantas__enlace {
+  display: grid;
+  gap: .1rem;
+  padding: .65rem .85rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.buscador-plantas__enlace span {
+  color: var(--ink);
+  font-size: .82em;
+  font-style: italic;
+}
+
+.buscador-plantas__enlace:hover,
+.buscador-plantas__enlace:focus-visible {
+  background-color: var(--paper-deep);
+  outline-offset: -.15rem;
+}
+
+.buscador-plantas__estado {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.buscador-plantas__sin-resultados {
+  margin: 0;
+  padding: .65rem .85rem;
+  color: var(--ink);
+}
+
+main {
+  width: min(var(--page-width), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+  padding-block: clamp(1.8rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Catálogo */
+.coleccion-plantas__titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coleccion-plantas__rejilla {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(1rem, 2.2vw, 2rem);
+  row-gap: clamp(1rem, 2.4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coleccion-plantas__pieza {
+  min-width: 0;
+  margin: 0;
+}
+
+.coleccion-plantas__figura,
+.coleccion-plantas__enlace {
+  display: block;
+  margin: 0;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.coleccion-plantas__imagen {
+  width: 100%;
+  height: clamp(8.5rem, 16vw, 13rem);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.coleccion-plantas__nombre {
+  display: block;
+  margin: .25rem 0 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(.87rem, 1.15vw, 1.04rem);
+  font-weight: 700;
+  line-height: 0.8;
+  text-align: center;
+}
+
+.coleccion-plantas__nombre-cientifico {
+  font-size: .79em;
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.coleccion-plantas__enlace:hover .coleccion-plantas__nombre,
+.coleccion-plantas__enlace--bajo-lupa .coleccion-plantas__nombre {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.coleccion-plantas__enlace:active .coleccion-plantas__nombre {
+  color: var(--ink);
+}
+
+/* Pie compartido */
+.pie-sitio {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  line-height: 1.15;
+}
+
+.pie-sitio .marca-sitio {
+  font-size: .85rem;
+}
+
+.pie-sitio__lema {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: .72rem;
+  letter-spacing: .025em;
+}
+
+.pie-sitio__lema::before {
+  margin-inline: .5rem .65rem;
+  color: var(--ink);
+  content: "|";
+}
+
+.pie-sitio__ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-sitio__li {
+  list-style: none;
+}
+
+.pie-sitio__enlace {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: .72rem;
+  text-decoration: none;
+}
+
+.pie-sitio__enlace:hover,
+.pie-sitio__enlace:active {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Fichas botánicas: composición del diseño de referencia */
+.pagina-ficha {
+  font-family: var(--font-display);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.pagina-ficha main {
+  padding-block: clamp(2.5rem, 4.7vw, 4.25rem) clamp(2.75rem, 4vw, 4rem);
+}
+
+.ficha-planta {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 3.5vw, 3rem);
+  row-gap: clamp(1.75rem, 3.25vw, 2.6rem);
+}
+
+.ficha-planta__identificacion {
+  display: contents;
+}
+
+.ficha-planta__figura {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 26rem;
+  margin: 0;
+}
+
+.ficha-planta__imagen {
+  display: block;
+  width: 100%;
+  max-height: 34rem;
+  object-fit: contain;
+}
+
+.ficha-planta__datos-principales {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.ficha-planta__archivo {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.ficha-planta__rotulo {
+  display: block;
+}
+
+.ficha-planta__archivo,
+.ficha-planta__rotulo {
+  margin: 0 0 .45rem;
+  color: var(--ink);
+  font-size: .79rem;
+  font-weight: 400;
+  letter-spacing: .035em;
+}
+
+.ficha-planta__cabecera {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ficha-planta__titulo {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 3.25vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.ficha-planta__nombre-cientifico {
+  margin: .35rem 0 0;
+  color: var(--ink);
+  font-size: .95rem;
+}
+
+.ficha-planta__datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+  margin: 0;
+}
+
+.ficha-planta__datos-principales>.ficha-planta__datos {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ficha-planta__dato {
+  display: grid;
+  align-content: start;
+  gap: .22rem;
+  min-width: 0;
+}
+
+.ficha-planta__dato dt {
+  color: var(--ink);
+  font-size: .73rem;
+  line-height: 1.3;
+}
+
+.ficha-planta__dato dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ficha-planta__dato dd+dd {
+  font-size: .85rem;
+  color: var(--ink);
+}
+
+.ficha-planta__cita {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ficha-planta__cita p {
+  margin: 0 0 .35rem;
+}
+
+.ficha-planta__cita .ficha-planta__rotulo {
+  font-size: .75rem;
+}
+
+.ficha-planta__cita cite {
+  font-size: .77rem;
+  color: var(--ink);
+  font-style: normal;
+}
+
+.ficha-planta__descripcion {
+  grid-column: 2;
+  grid-row: 3;
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.7;
+}
+
+.ficha-planta__descripcion p {
+  margin: 0;
+}
+
+.ficha-planta__secciones {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(2rem, 3vw, 2.75rem) 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.ficha-planta__seccion {
+  min-width: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.ficha-planta__subtitulo,
+.especies-relacionadas__titulo {
+  margin: 0 0 .75rem;
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ficha-planta__seccion p {
+  margin: 0 0 1.2rem;
+}
+
+.ficha-planta__seccion .ficha-planta__datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: .75rem;
+}
+
+.ficha-planta__componentes,
+.ficha-planta__usos {
+  display: grid;
+  gap: .4rem;
+  margin: .6rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* El cuerpo mantiene un tamaño común; encabezados y datos tienen jerarquía. */
+.ficha-planta__seccion .ficha-planta__subtitulo {
+  margin-bottom: 1.1rem;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 700;
+}
+
+.ficha-planta__seccion :is(p, li, ul, ol),
+.ficha-planta__seccion .ficha-planta__dato dd+dd {
+  font-size: inherit;
+}
+
+.ficha-planta__seccion :is(.ficha-planta__rotulo, dt) {
+  font-size: .85em;
+  font-weight: 700;
+}
+
+.ficha-planta__seccion .ficha-planta__dato dd {
+  font-size: 1.06em;
+}
+
+.ficha-planta__llamada {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-block: 1.85rem;
+  border-block: 1px solid var(--rule);
+}
+
+.ficha-planta__llamada p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.ficha-planta__llamada a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: calc(.6rem + var(--button-optical-offset)) 1.45rem .6rem;
+  line-height: 1.15;
+  text-align: center;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  color: var(--ink);
+  font-size: .85rem;
+  text-decoration: none;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.ficha-planta__llamada a:hover,
+.ficha-planta__llamada a:active {
+  background-color: var(--button);
+  color: var(--ink);
+}
+
+.ficha-planta__span {
+  font-size: 1.8rem;
+}
+
+.especies-relacionadas {
+  grid-column: 1 / -1;
+}
+
+.especies-relacionadas__titulo {
+  margin-bottom: 1.65rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.especies-relacionadas__lista {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(.8rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.especies-relacionadas__especie {
+  min-width: 0;
+  text-align: center;
+}
+
+.especies-relacionadas__enlace {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.especies-relacionadas__imagen {
+  width: 100%;
+  height: clamp(8rem, 16vw, 12.5rem);
+  object-fit: contain;
+  transition: transform .3s ease;
+}
+
+.especies-relacionadas__nombre {
+  display: grid;
+  gap: .1rem;
+  margin: .5rem 0 0;
+  color: var(--ink);
+  font-size: .92rem;
+  line-height: 1.35;
+}
+
+.especies-relacionadas__nombre span {
+  font-size: .79em;
+}
+
+.especies-relacionadas__enlace:hover .especies-relacionadas__imagen {
+  transform: translateY(-.25rem);
+}
+
+.especies-relacionadas__enlace:hover .especies-relacionadas__nombre {
+  text-decoration: underline;
+}
+
+.ficha-planta__fuentes {
+  grid-column: 1 / -1;
+  font-size: .75rem;
+  color: var(--ink);
+}
+
+.ficha-planta__fuentes summary {
+  cursor: pointer;
+}
+
+.ficha-planta__fuentes ul {
+  margin: .75rem 0 0;
+}
+
+
+/* Consulta al botánico */
+/* Consulta botánica: retrato a la izquierda, conversación a la derecha */
+.pagina-consulta,
+.pagina-instituto {
+  font-family: var(--font-display);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.pagina-consulta main,
+.pagina-instituto main {
+  padding-block: clamp(2.5rem, 4.7vw, 4.25rem) clamp(2.75rem, 4vw, 4rem);
+}
+
+.consulta-botanica {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(1.5rem, 3.2vw, 2.5rem);
+  row-gap: clamp(1.7rem, 3vw, 2.7rem);
+}
+
+.consulta-botanica__cabecera {
+  grid-column: 2;
+  grid-row: 1;
+  padding-bottom: 1.45rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.consulta-botanica__rotulo,
+.presentacion-instituto__rotulo {
+  display: block;
+  margin: 0 0 .45rem;
+  color: var(--ink);
+  font-size: .82rem;
+}
+
+.consulta-botanica__titulo {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 2.9vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.17;
+}
+
+.consulta-botanica__aviso {
+  margin: .55rem 0 0;
+  color: var(--ink);
+  font-size: .78rem;
+}
+
+.perfil-botanico {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+.perfil-botanico__retrato {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 1.65rem;
+  object-fit: contain;
+}
+
+.perfil-botanico__nombre,
+.perfiles-botanicos__nombre {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.perfil-botanico__fechas,
+.perfiles-botanicos__fechas {
+  margin: 0 0 .85rem;
+  color: var(--ink);
+  font-size: .83rem;
+}
+
+.perfil-botanico__cargo {
+  display: block;
+  margin: 1.35rem 0 .3rem;
+  font-weight: 700;
+}
+
+.perfil-botanico__profesion {
+  display: block;
+  margin: 0 0 1.2rem;
+}
+
+.perfil-botanico__biografia {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.conversacion-botanica {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.conversacion-botanica__titulo,
+.cifras-instituto__titulo,
+.formulario-contacto__campo label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.conversacion-botanica__mensajes,
+.perfiles-botanicos__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversacion-botanica__mensajes {
+  flex: 1;
+  min-height: 15rem;
+  max-height: 36rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: .4rem;
+}
+
+.conversacion-botanica__mensaje {
+  padding-block: .45rem;
+}
+
+.conversacion-botanica__mensaje+.conversacion-botanica__mensaje {
+  margin-top: .8rem;
+}
+
+.conversacion-botanica__mensaje--investigador {
+  margin-inline-start: 10%;
+  text-align: right;
+}
+
+.conversacion-botanica__metadatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  color: var(--ink);
+  font-size: .76rem;
+}
+
+.conversacion-botanica__mensaje--investigador .conversacion-botanica__metadatos {
+  justify-content: flex-end;
+}
+
+.conversacion-botanica__metadatos p {
+  margin: 0;
+}
+
+.conversacion-botanica__texto {
+  margin: .55rem 0 0;
+  font-size: .93rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.conversacion-botanica__estado {
+  min-height: 1.2em;
+  margin: .5rem 0;
+  color: var(--ink);
+  font-size: .8rem;
+}
+
+.conversacion-botanica__formulario {
+  display: flex;
+  align-items: flex-end;
+  gap: .65rem;
+}
+
+.conversacion-botanica__campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.conversacion-botanica__campo label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.conversacion-botanica__entrada,
+.formulario-contacto__campo input,
+.formulario-contacto__campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .65rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+}
+
+.conversacion-botanica__entrada {
+  resize: vertical;
+}
+
+.conversacion-botanica__entrada::placeholder,
+.formulario-contacto__campo input::placeholder,
+.formulario-contacto__campo textarea::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.conversacion-botanica__envio,
+.formulario-contacto__envio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: calc(.58rem + var(--button-optical-offset)) 1.2rem .58rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  color: var(--ink);
+  background: var(--button);
+  font: inherit;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+
+.conversacion-botanica__envio:hover,
+.formulario-contacto__envio:hover {
+  background: var(--button-hover);
+}
+
+.conversacion-botanica__envio:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.perfiles-botanicos {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.perfiles-botanicos__titulo {
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+  color: var(--ink);
+  font-size: 1.28rem;
+  font-weight: 400;
+}
+
+.perfiles-botanicos__lista {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.15rem, 2.5vw, 2rem);
+}
+
+.perfiles-botanicos__perfil {
+  min-width: 0;
+}
+
+.perfiles-botanicos__enlace {
+  display: block;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.perfiles-botanicos__retrato {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: .85rem;
+  transition: transform .3s ease;
+}
+
+.perfiles-botanicos__enlace:hover .perfiles-botanicos__retrato {
+  transform: translateY(-.15rem);
+}
+
+.perfiles-botanicos__nombre {
+  font-size: clamp(.95rem, 1.28vw, 1.1rem);
+}
+
+.perfiles-botanicos__fechas {
+  display: block;
+  margin: .3rem 0 .8rem;
+  font-size: .78rem;
+}
+
+.perfiles-botanicos__datos p:last-child {
+  max-width: 13.25rem;
+  margin: 0 auto;
+  font-size: .8rem;
+  line-height: 1.65;
+}
+
+/* Instituto: composición de cinco columnas que cambia según la maqueta */
+.presentacion-instituto {
+  --instituto-gap: clamp(2rem, 5.1vw, 4.125rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-areas:
+    "titulo titulo titulo edificio edificio"
+    "texto texto texto edificio edificio"
+    "cifras cifras cifras edificio edificio"
+    "colecciones colecciones colecciones colecciones colecciones"
+    "contacto contacto ubicacion ubicacion ubicacion";
+  column-gap: var(--instituto-gap);
+  row-gap: clamp(1.5rem, 2.75vw, 2.2rem);
+  align-items: start;
+}
+
+.presentacion-instituto__cabecera {
+  grid-area: titulo;
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.presentacion-instituto__rotulo {
+  text-transform: uppercase;
+}
+
+.presentacion-instituto__titulo {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.16;
+}
+
+.presentacion-instituto__titulo strong {
+  font-size: 1.07em;
+}
+
+.presentacion-instituto__titulo span {
+  display: block;
+}
+
+.presentacion-instituto__texto {
+  grid-area: texto;
+  font-size: .83rem;
+  line-height: 1.85;
+}
+
+.presentacion-instituto__introduccion {
+  margin: 0 0 1.65rem;
+}
+
+.presentacion-instituto__contexto {
+  margin: 0;
+}
+
+.presentacion-instituto__imagen {
+  grid-area: edificio;
+  width: 100%;
+  /* La imagen rellena la altura de las filas de texto sin dimensionarlas. */
+  height: 0;
+  min-height: 100%;
+  align-self: stretch;
+  border-radius: .65rem;
+  object-fit: cover;
+}
+
+.cifras-instituto {
+  grid-area: cifras;
+  align-self: end;
+  padding-block: 1.65rem;
+  border-block: 1px solid var(--rule);
+}
+
+.cifras-instituto__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cifras-instituto__lista li {
+  min-width: 0;
+  color: var(--ink);
+}
+
+.cifras-instituto__lista data {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.2;
+}
+
+.cifras-instituto__etiqueta {
+  display: block;
+  margin-top: .6rem;
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.colecciones-instituto {
+  grid-area: colecciones;
+  display: grid;
+  grid-template-columns: minmax(0, calc(40% - var(--instituto-gap) * .6)) minmax(0, 1fr);
+  gap: var(--instituto-gap);
+  align-items: stretch;
+}
+
+.colecciones-instituto__imagen {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  border-radius: .55rem;
+}
+
+.colecciones-instituto__contenidos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 3vw, 2.5rem);
+  padding-block: .75rem;
+}
+
+.colecciones-instituto__bloque {
+  min-width: 0;
+  font-size: .8rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.colecciones-instituto__titulo {
+  margin: 0 0 1rem;
+  font-size: .98rem;
+  line-height: 1.35;
+}
+
+.colecciones-instituto__bloque p {
+  max-width: 13rem;
+  margin: 0 auto;
+}
+
+.contacto-instituto {
+  grid-area: contacto;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.contacto-instituto__titulo,
+.ubicacion-instituto__titulo {
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.formulario-contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+}
+
+.formulario-contacto__campo {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.formulario-contacto__campo textarea {
+  min-height: 10.65rem;
+  border-radius: 1.5rem;
+  resize: vertical;
+}
+
+.formulario-contacto__estado {
+  margin: .8rem 0 0;
+  padding: .6rem .8rem;
+  border-inline-start: .2rem solid var(--ink);
+  background: var(--paper-light);
+}
+
+.ubicacion-instituto {
+  grid-area: ubicacion;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.ubicacion-instituto__imagen {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  border-radius: .65rem;
+}
+
+.ubicacion-instituto__contenido {
+  padding-top: 1.65rem;
+}
+
+.ubicacion-instituto__titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ubicacion-instituto__datos {
+    margin: 0;
+    font-size: .8rem;
+    font-style: normal;
+}
+
+.ubicacion-instituto__lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem .7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ubicacion-instituto__elemento {
+    margin: 0;
+}
+
+.ubicacion-instituto__elemento:first-child {
+    flex: 0 0 100%;
+}
+
+.ubicacion-instituto__enlace {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ubicacion-instituto__enlace:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 880px) {
+  .perfiles-botanicos__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.15rem, 2.5vw, 1.6rem);
+  }
+
+  .perfiles-botanicos__perfil:nth-child(n + 4) {
+    display: none;
+  }
+
+  .perfiles-botanicos__datos p:last-child {
+    font-size: .86rem;
+  }
+
+  .consulta-botanica {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+    column-gap: 1.65rem;
+  }
+
+  .pagina-consulta main,
+  .pagina-instituto main {
+    padding-block: 2rem 2.75rem;
+  }
+
+  .presentacion-instituto {
+    --instituto-gap: clamp(1.25rem, 3vw, 1.5rem);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    row-gap: 1.75rem;
+    grid-template-areas:
+      "titulo titulo"
+      "texto edificio"
+      "cifras cifras"
+      "colecciones colecciones"
+      "contacto contacto"
+      "ubicacion ubicacion";
+  }
+
+  .presentacion-instituto__titulo {
+    font-size: clamp(1.75rem, 4.25vw, 2.125rem);
+    line-height: 1.22;
+  }
+
+  .presentacion-instituto__texto {
+    font-size: .92rem;
+    line-height: 1.65;
+  }
+
+  /* En tablet, la imagen comparte la altura de la fila de descripción. */
+
+  .colecciones-instituto {
+    grid-template-columns: minmax(0, .45fr) minmax(0, .55fr);
+    gap: var(--instituto-gap);
+    align-items: stretch;
+  }
+
+  .colecciones-instituto__contenidos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+    padding-block: 0;
+  }
+
+  .colecciones-instituto__bloque {
+    text-align: left;
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+
+  .colecciones-instituto__bloque p {
+    max-width: none;
+    margin: 0;
+  }
+
+  .colecciones-instituto__titulo {
+    margin-bottom: .65rem;
+    font-size: 1.04rem;
+  }
+
+  .contacto-instituto__titulo {
+    font-size: 1.5rem;
+  }
+
+  .formulario-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formulario-contacto__campo:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .formulario-contacto__campo label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+  }
+
+  .formulario-contacto__campo input::placeholder,
+  .formulario-contacto__campo textarea::placeholder {
+    color: transparent;
+  }
+
+  .ubicacion-instituto {
+    display: grid;
+    grid-template-columns: minmax(0, .46fr) minmax(0, .54fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    padding-bottom: 0;
+    border-top: 1px solid var(--rule);
+    text-align: left;
+  }
+
+  .ubicacion-instituto__contenido {
+    padding: 0;
+  }
+
+  .ubicacion-instituto__titulo {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+    margin-bottom: .5rem;
+  }
+
+.ubicacion-instituto__lista {
+    display: grid;
+    gap: .25rem;
+}
+}
+
+@media (max-width: 624px) {
+
+  .pagina-consulta main,
+  .pagina-instituto main {
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .consulta-botanica {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 1.4rem;
+  }
+
+  .consulta-botanica__cabecera,
+  .perfil-botanico,
+  .conversacion-botanica,
+  .perfiles-botanicos {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .consulta-botanica__cabecera {
+    padding: 0;
+    border: 0;
+  }
+
+  .consulta-botanica__titulo strong {
+    display: block;
+  }
+
+  .perfil-botanico__retrato {
+    width: min(100%, 28rem);
+    margin-inline: auto;
+  }
+
+  .conversacion-botanica {
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 1.3rem var(--gutter);
+    background-color: rgb(251 243 227 / 75%);
+  }
+
+  .conversacion-botanica__mensajes {
+    min-height: 14rem;
+    max-height: 26rem;
+  }
+
+  /* Mismo comportamiento que especies relacionadas. */
+  .perfiles-botanicos {
+    display: none;
+  }
+
+  .presentacion-instituto {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "titulo" "edificio" "texto" "cifras" "colecciones" "contacto" "ubicacion";
+    gap: 1.6rem;
+  }
+
+  .presentacion-instituto__imagen,
+  .colecciones-instituto__imagen,
+  .ubicacion-instituto__imagen {
+    height: auto;
+    min-height: 0;
+    align-self: start;
+  }
+
+  .presentacion-instituto__imagen {
+    aspect-ratio: 1.7;
+  }
+
+  .presentacion-instituto__titulo {
+    font-size: clamp(1.7rem, 6.1vw, 2.25rem);
+    line-height: 1.18;
+  }
+
+  .presentacion-instituto__titulo span {
+    margin-top: .45rem;
+    font-size: .83em;
+  }
+
+  .presentacion-instituto__texto {
+    font-size: clamp(.93rem, 3.25vw, 1.1875rem);
+    line-height: 1.65;
+  }
+
+  .cifras-instituto {
+    padding-block: 1.4rem;
+  }
+
+  .cifras-instituto__lista {
+    gap: .5rem;
+  }
+
+  .cifras-instituto__lista data {
+    font-size: clamp(1rem, 4.7vw, 1.6rem);
+  }
+
+  .cifras-instituto__etiqueta {
+    font-size: clamp(.69rem, 2.73vw, 1rem);
+    overflow-wrap: anywhere;
+  }
+
+  .colecciones-instituto,
+  .formulario-contacto,
+  .ubicacion-instituto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colecciones-instituto__imagen {
+    height: auto;
+    aspect-ratio: 1584 / 993;
+  }
+
+  .colecciones-instituto__contenidos {
+    gap: 1.5rem;
+  }
+
+  .colecciones-instituto__bloque {
+    font-size: clamp(.9rem, 3.05vw, 1.125rem);
+  }
+
+  .colecciones-instituto__titulo {
+    font-size: clamp(1rem, 3.75vw, 1.375rem);
+  }
+
+  .formulario-contacto__campo textarea {
+    min-height: 8.5rem;
+  }
+
+  .ubicacion-instituto {
+    grid-template-rows: auto auto;
+  }
+
+  .ubicacion-instituto__imagen {
+    aspect-ratio: 1914 / 822;
+  }
+}
+
+
+@media (max-width: 880px) {
+  :root {
+    --gutter: 1.8rem;
+  }
+
+  .pagina-ficha,
+  .pagina-consulta,
+  .pagina-instituto {
+    --gutter: clamp(1.8rem, 5.3vw, 2.625rem);
+  }
+
+  .coleccion-plantas__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.2rem;
+    row-gap: 1.35rem;
+  }
+
+  .coleccion-plantas__imagen {
+    height: clamp(8rem, 18vw, 11rem);
+  }
+
+}
+
+@media (max-width: 624px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  .pagina-ficha,
+  .pagina-consulta,
+  .pagina-instituto {
+    --gutter: clamp(1.25rem, 9.2vw, 3.375rem);
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-size: .84rem;
+  }
+
+  .cabecera-sitio {
+    display: contents;
+  }
+
+  .cabecera-sitio>.marca-sitio {
+    order: 0;
+    display: block;
+    width: 100%;
+    padding: .75rem var(--gutter) .5rem;
+    font-size: 1.45rem;
+  }
+
+  main {
+    order: 1;
+    flex: 1 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: 1.25rem var(--gutter) 2rem;
+  }
+
+  .buscador-plantas {
+    order: 2;
+    width: calc(100% - var(--gutter) * 2);
+    max-width: var(--page-width);
+    min-height: 2.45rem;
+    margin: 0 auto .65rem;
+  }
+
+  .buscador-plantas__campo {
+    min-height: 2.4rem;
+  }
+
+  .buscador-plantas__etiqueta {
+    line-height: 2rem;
+  }
+
+  .pie-sitio {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .pie-sitio .marca-sitio {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .pie-sitio__lema {
+    max-width: 20rem;
+    color: var(--ink);
+    font-size: .78rem;
+    line-height: 1.5;
+  }
+
+
+
+  .pie-sitio__enlace {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 10rem;
+    margin-top: .7rem;
+    padding: calc(.5rem + var(--button-optical-offset)) 1rem .5rem;
+    line-height: 1.15;
+    text-align: center;
+    border-radius: 2rem;
+    color: var(--ink);
+    background: var(--button);
+    font-family: var(--font-body);
+    font-size: .78rem;
+    text-transform: none;
+  }
+
+  .pie-sitio__enlace:hover,
+  .pie-sitio__enlace:active {
+    color: var(--ink);
+    background: var(--button-hover);
+  }
+
+  .coleccion-plantas__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .8rem;
+    row-gap: 1.2rem;
+  }
+
+  .coleccion-plantas__imagen {
+    height: clamp(8rem, 31vw, 11rem);
+  }
+
+  .coleccion-plantas__nombre {
+    font-size: .9rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Inicio: superficie bidimensional del herbario */
+body:has(.herbario-infinito) {
+  --lupa-sombra: rgb(55 38 22 / 30%);
+  --lupa-cristal-reflejo-claro: rgb(255 252 239 / 14%);
+  --lupa-cristal-reflejo-puntual: rgb(255 255 249 / 36%);
+  --lupa-cristal-borde: rgb(77 53 24 / 22%);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body:has(.herbario-infinito) main {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body:has(.herbario-infinito) .herbario-infinito {
+  height: 100%;
+  min-height: 0;
+}
+
+.herbario-infinito__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--paper);
+  background-image: url("assets/pergamino.jpg");
+  background-size: max(100vw, 70rem) auto;
+  background-position: left top;
+  background-repeat: repeat;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  cursor: auto;
+}
+
+.herbario-infinito__viewport:focus-visible {
+  outline: .2rem solid var(--focus);
+  outline-offset: -.35rem;
+}
+
+.herbario-infinito__superficie {
+  position: relative;
+  width: max(100%, 100vw);
+  min-width: 100%;
+  min-height: 100%;
+  background-color: var(--paper);
+  background-image: url("assets/pergamino.jpg");
+  background-size: max(100vw, 70rem) auto;
+  background-position: left top;
+  background-repeat: repeat;
+}
+
+.herbario-infinito .coleccion-plantas {
+  margin: 0;
+  overflow: visible;
+}
+
+.herbario-infinito .coleccion-plantas__rejilla {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: clamp(14rem, 24vw, 19rem);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.herbario-infinito .coleccion-plantas__pieza {
+  box-sizing: border-box;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(.55rem, 1.2vw, 1rem);
+}
+
+.herbario-infinito .coleccion-plantas__figura,
+.herbario-infinito .coleccion-plantas__enlace {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.herbario-infinito .coleccion-plantas__imagen {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.herbario-infinito .coleccion-plantas__nombre {
+  flex: 0 0 auto;
+  margin-top: .35rem;
+}
+
+.herbario-infinito .coleccion-plantas__enlace:focus-visible {
+  outline-offset: -.2rem;
+}
+
+body:has(.herbario-infinito) .pie-sitio {
+  position: relative;
+  z-index: 20;
+  min-height: 0;
+  padding-block: .55rem;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+}
+
+.lupa-vintage:not([hidden]) {
+  position: absolute;
+  z-index: 15;
+  top: 0;
+  left: 0;
+  display: block;
+  width: clamp(14rem, 24vw, 19.5rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.herbario-infinito__viewport[data-lupa-inicializada] .lupa-vintage:not([hidden]) {
+  visibility: visible;
+}
+
+.lupa-vintage__lente {
+  position: absolute;
+  /* Montura PNG de 1254 × 1254: centro (467,5; 423,5), radio 372.
+     El recorte termina debajo del latón, no en el borde transparente. */
+  top: 4.1069%;
+  left: 7.6156%;
+  z-index: 1;
+  width: 59.3301%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.lupa-vintage__contenido {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+}
+
+.lupa-vintage__contenido * {
+  pointer-events: none;
+}
+
+.lupa-vintage__lente::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 73% 10%, var(--lupa-cristal-reflejo-puntual), transparent 23%),
+    linear-gradient(142deg, var(--lupa-cristal-reflejo-claro), transparent 35% 83%, var(--lupa-cristal-reflejo-claro));
+  box-shadow: inset 0 0 .6rem var(--lupa-cristal-borde);
+  content: "";
+  pointer-events: none;
+}
+
+.lupa-vintage__montura {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: url("assets/lupa-vintage.png") center / 100% 100% no-repeat;
+  filter: drop-shadow(.18rem .35rem .32rem var(--lupa-sombra));
+  pointer-events: none;
+}
+
+.lupa-vintage__mango {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .herbario-infinito__viewport[data-lupa-inicializada],
+  .herbario-infinito__viewport[data-lupa-inicializada] * {
+    cursor: none;
+  }
+}
+
+@media (max-width: 880px) {
+  .herbario-infinito .coleccion-plantas__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lupa-vintage:not([hidden]) {
+    width: clamp(12rem, 25vw, 16rem);
+  }
+}
+
+@media (max-width: 624px) {
+  body:has(.herbario-infinito) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+
+  body:has(.herbario-infinito) .cabecera-sitio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    min-height: 0;
+    padding: .65rem var(--gutter) .7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  body:has(.herbario-infinito) .cabecera-sitio>.marca-sitio {
+    width: auto;
+    padding: 0;
+  }
+
+  body:has(.herbario-infinito) .cabecera-sitio .buscador-plantas {
+    order: initial;
+    width: 100%;
+    min-height: 2.25rem;
+    margin: 0;
+  }
+
+  body:has(.herbario-infinito) .cabecera-sitio .buscador-plantas__campo {
+    min-height: 2.2rem;
+  }
+
+  body:has(.herbario-infinito) main {
+    flex: initial;
+  }
+
+  .herbario-infinito .coleccion-plantas__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(13rem, 40vw, 17rem);
+  }
+
+  body:has(.herbario-infinito) .pie-sitio {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding: .45rem var(--gutter) .65rem;
+    text-align: center;
+  }
+
+  body:has(.herbario-infinito) .pie-sitio .marca-sitio {
+    font-size: .95rem;
+  }
+
+  body:has(.herbario-infinito) .pie-sitio__lema {
+    max-width: 22rem;
+    font-size: .68rem;
+    line-height: 1.35;
+  }
+
+  body:has(.herbario-infinito) .pie-sitio__lema::before {
+    content: none;
+  }
+
+  body:has(.herbario-infinito) .pie-sitio__enlace {
+    min-width: 0;
+    margin-top: .1rem;
+    padding: .15rem .5rem;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  body:has(.herbario-infinito) .pie-sitio__enlace:hover,
+  body:has(.herbario-infinito) .pie-sitio__enlace:active {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .lupa-vintage:not([hidden]) {
+    width: 11rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .herbario-infinito__viewport,
+  .herbario-infinito__superficie,
+  .lupa-vintage,
+  .lupa-vintage__lente,
+  .lupa-vintage__contenido {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Adaptaciones de las fichas: tablet y móvil */
+@media (max-width: 880px) {
+  .ficha-planta {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+    row-gap: 2.1rem;
+  }
+
+  .ficha-planta__figura {
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .ficha-planta__imagen {
+    max-height: 23rem;
+  }
+
+  .ficha-planta__datos-principales>.ficha-planta__datos {
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .ficha-planta__datos-principales .ficha-planta__dato {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  }
+
+  .ficha-planta__datos-principales .ficha-planta__dato dt {
+    grid-row: 1 / span 2;
+  }
+
+  .ficha-planta__datos-principales .ficha-planta__dato dd {
+    grid-column: 2;
+  }
+
+  .ficha-planta__cita,
+  .ficha-planta__descripcion {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .ficha-planta__descripcion {
+    font-size: 1rem;
+  }
+
+  .ficha-planta__secciones {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .ficha-planta__seccion {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: .95rem;
+    text-align: left;
+  }
+
+  .ficha-planta__seccion:last-child {
+    border-bottom: 0;
+  }
+
+  .ficha-planta__seccion .ficha-planta__subtitulo {
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  .ficha-planta__componentes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ficha-planta__seccion .ficha-planta__datos--fenologia {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ficha-planta__llamada {
+    justify-content: space-between;
+  }
+
+  .especies-relacionadas__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .especies-relacionadas__especie--solo-escritorio {
+    display: none;
+  }
+
+  .especies-relacionadas__imagen {
+    height: clamp(8rem, 24vw, 12rem);
+  }
+}
+
+@media (max-width: 624px) {
+  .pagina-ficha {
+    background-size: auto 48rem;
+  }
+
+  .pagina-ficha main {
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .ficha-planta,
+  .ficha-planta__identificacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .ficha-planta__figura,
+  .ficha-planta__datos-principales {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .ficha-planta__figura {
+    min-height: 0;
+  }
+
+  .ficha-planta__imagen {
+    width: min(100%, 24rem);
+    max-height: 25rem;
+  }
+
+  .ficha-planta__datos-principales .ficha-planta__dato {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ficha-planta__datos-principales .ficha-planta__dato dt,
+  .ficha-planta__datos-principales .ficha-planta__dato dd {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .ficha-planta__datos {
+    gap: .85rem;
+  }
+
+  .ficha-planta__seccion {
+    padding-block: 1.8rem;
+  }
+
+  .ficha-planta__seccion .ficha-planta__subtitulo {
+    font-size: clamp(1.15rem, 4.3vw, 1.5rem);
+  }
+
+  .ficha-planta__componentes,
+  .ficha-planta__seccion .ficha-planta__datos--fenologia {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+  }
+
+  .ficha-planta__llamada {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .ficha-planta__llamada a {
+    font-size: clamp(.85rem, 3.2vw, 1.1rem);
+  }
+
+  /* En la referencia móvil la sección relacionada desaparece. */
+  .especies-relacionadas {
+    display: none;
+  }
+
+  body:not(:has(.herbario-infinito)) .buscador-plantas__resultados {
+    top: auto;
+    bottom: calc(100% + .4rem);
+  }
+
+  .pagina-ficha .pie-sitio__enlace {
+    padding: calc(.55rem + var(--button-optical-offset)) 1.1rem .55rem;
+    border-radius: 2rem;
+    color: var(--ink);
+    background-color: var(--button);
+    text-transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .especies-relacionadas__imagen,
+  .ficha-planta__llamada a {
+    transition: none;
+  }
+}
+
+
+/* Navegación y mosaico: ajustes compartidos responsive. */
+.coleccion-plantas__pieza--relleno {
+  display: none;
+}
+
+.pie-sitio__navegacion {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem 1.3rem;
+}
+
+@media (max-width: 880px) {
+  .pie-sitio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    text-align: center;
+  }
+
+  .pie-sitio__lema::before {
+    content: none;
+  }
+
+  .pie-sitio__navegacion {
+    width: 100%;
+  }
+}
+
+.pie-sitio__ul {
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+@media (max-width: 624px) {
+
+  body,
+  .herbario-infinito__viewport,
+  .herbario-infinito__superficie {
+    background-size: auto 48rem;
+  }
+
+  .coleccion-plantas__pieza--relleno {
+    display: block;
+  }
+
+  .pie-sitio {
+    padding-block: .85rem 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pie-sitio__navegacion {
+    justify-content: center;
+    gap: .3rem .6rem;
+    max-width: 100%;
+  }
+
+  .pie-sitio__navegacion .pie-sitio__enlace {
+    min-width: 0;
+    margin-top: .2rem;
+    padding: calc(.5rem + var(--button-optical-offset)) .85rem .5rem;
+    font-family: var(--font-display);
+    font-size: .75rem;
+    white-space: normal;
+  }
+
+  body:has(.herbario-infinito) .pie-sitio__navegacion .pie-sitio__enlace {
+    padding-top: .4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfiles-botanicos__retrato {
+    transition: none;
+  }
+}
